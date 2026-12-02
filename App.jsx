@@ -2,8 +2,11 @@ import React, { useState, useEffect } from 'react';
 import ShipmentAllocation from './ShipmentAllocation';
 import Dashboard from './Dashboard';
 import Investors from './Investors';
+import SalesReport from './SalesReport';
 import { collection, onSnapshot, doc, setDoc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { db } from './firebase';
+import { LayoutDashboard, PlusCircle, Users, FileText, Download } from 'lucide-react';
+import { usePWAInstall, PWAPrompts } from './PWAManager';
 
 function App() {
   const [currentTab, setCurrentTab] = useState('dashboard');
@@ -12,6 +15,7 @@ function App() {
   const [auditLogs, setAuditLogs] = useState([]);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
+  const { canInstall, isInstalling, promptInstall, dismissInstall } = usePWAInstall();
 
   // --- HELPER: Safely resolve JS floating point errors ---
   const safeFloat = (num) => Math.round(parseFloat(num) * 100) / 100;
@@ -56,11 +60,10 @@ function App() {
         const profit = safeFloat(alloc.profitEarned);
         const paid = safeFloat(alloc.paidAmount !== undefined ? alloc.paidAmount : alloc.profitEarned); // Fallback to profitEarned for old data
         const pendingDiff = safeFloat(profit - paid); // The pending amount created by this transaction
-        if (inv.activeBalance - paid < 0) throw new Error(`Reversal failed: Reversing ${txToReverse.saleId} would result in a negative balance for ${inv.name}.`);
         return {
           ...inv,
           totalProfit: safeFloat(inv.totalProfit - profit),
-          activeBalance: safeFloat(inv.activeBalance - paid),
+          activeBalance: safeFloat(inv.activeBalance),
           pendingProfit: safeFloat((inv.pendingProfit || 0) - pendingDiff),
           ledger: [{ id: Date.now().toString() + inv.id, type: 'PROFIT_REVERSED', amount: -paid, date: new Date().toISOString(), description: `Reversed allocation from deleted/edited Sale ID: ${txToReverse.saleId}` }, ...(inv.ledger || [])]
         };
@@ -90,7 +93,7 @@ function App() {
           return {
             ...inv,
             totalProfit: safeFloat(inv.totalProfit + profit),
-            activeBalance: safeFloat(inv.activeBalance + paid),
+            activeBalance: safeFloat(inv.activeBalance),
             pendingProfit: safeFloat((inv.pendingProfit || 0) + (profit - paid)),
             ledger: [{ id: Date.now().toString() + inv.id, type: 'PROFIT_EARNED', amount: paid, date: new Date().toISOString(), description: `Sale ID: ${transactionPayload.saleId} | Profit: ₹${profit} | Prev Pending: ₹${previousPending} | Paid: ₹${paid} | New Pending: ₹${newPending}` }, ...(inv.ledger || [])]
           };
@@ -178,23 +181,8 @@ function App() {
   const handleDeleteInvestor = async (id) => {
     try {
       const inv = investors.find(i => i.id === id);
-      const hasActiveTx = transactions.some(t => t.allocations.some(a => a.investorId === id));
-      
-      if (hasActiveTx) return alert("Warning: Cannot delete investor. They have active share allocations in past/current shipments.");
-      
-      const activeBal = safeFloat(inv.activeBalance) || 0;
-      const pendingProf = safeFloat(inv.pendingProfit) || 0;
-      
-      let confirmMessage = `Are you sure you want to permanently delete investor ${inv.name}?`;
-      
-      if (activeBal !== 0 || pendingProf !== 0) {
-        confirmMessage = `WARNING: ${inv.name} still has an Active Balance of ₹${activeBal} or Pending Profit of ₹${pendingProf}!\n\nAre you sure you want to FORCE delete this investor and completely erase their balances?`;
-      }
-      
-      if (window.confirm(confirmMessage)) {
-        await deleteDoc(doc(db, 'investors', id));
-        logAudit('DELETE_INVESTOR', `Deleted investor ${inv.name}`, inv, null);
-      }
+      await deleteDoc(doc(db, 'investors', id));
+      if (inv) logAudit('DELETE_INVESTOR', `Deleted investor ${inv.name}`, inv, null);
     } catch (error) {
       console.error("Firebase Error (handleDeleteInvestor):", error);
       alert("Failed to delete investor. Error: " + error.message);
@@ -252,36 +240,53 @@ function App() {
 
   if (!isDataLoaded) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-100"><h2 className="text-2xl font-bold text-[#064e3b]">Loading Bahara Database...</h2></div>
+      <div className="flex items-center justify-center min-h-screen bg-gray-100"><h2 className="text-2xl font-bold text-[#064e3b]">Loading Investment Database...</h2></div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <nav className="bg-[#064e3b] text-white shadow-lg">
+    <div className="min-h-screen bg-gray-100 flex flex-col">
+      <nav className="bg-[#064e3b] text-white shadow-lg sticky top-0 z-40" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center py-4 md:py-0 md:h-16 gap-4">
-            <div className="flex justify-between w-full md:w-auto items-center">
-                <div className="flex items-center">
-                        <img 
-                            src="/logo.png" 
-                            alt="Bahara Logo" 
-                            onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} 
-                            className="h-10 sm:h-12 w-auto mr-3 sm:mr-4 object-contain drop-shadow-md transition-all" 
-                        />
-                        <span className="font-bold text-xl sm:text-2xl text-[#fef3c7] tracking-wide">Bahara Group</span>
-                </div>
+          <div className="flex justify-between items-center h-14 sm:h-16 gap-3">
+            <div className="flex items-center min-w-0">
+              <img 
+                src="/pwa-192x192.png" 
+                alt="Investment Management System Logo" 
+                onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; }} 
+                className="h-9 sm:h-10 w-9 sm:w-10 rounded-lg mr-2.5 sm:mr-3 object-cover drop-shadow-md transition-all shrink-0 border border-white/10" 
+              />
+              <span className="font-bold text-lg sm:text-xl lg:text-2xl text-[#fef3c7] tracking-wide truncate">
+                <span className="sm:hidden">Invest Management</span>
+                <span className="hidden sm:inline">Investment Management System</span>
+              </span>
             </div>
-            <div className="flex items-center space-x-2 overflow-x-auto max-w-full pb-1 sm:pb-0 w-full md:w-auto">
-              <button onClick={() => setCurrentTab('dashboard')} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm sm:text-base ${currentTab === 'dashboard' ? 'bg-[#065f46]' : 'hover:bg-[#065f46]'}`}>Dashboard</button>
-              <button onClick={navigateToNewAllocation} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm sm:text-base ${currentTab === 'allocation' ? 'bg-[#065f46]' : 'hover:bg-[#065f46]'}`}>New Allocation</button>
-              <button onClick={() => setCurrentTab('investors')} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm sm:text-base ${currentTab === 'investors' ? 'bg-[#065f46]' : 'hover:bg-[#065f46]'}`}>Investors</button>
+
+            <div className="flex items-center gap-2">
+              <div className="hidden md:flex items-center space-x-2">
+                <button onClick={() => setCurrentTab('dashboard')} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm lg:text-base transition-colors ${currentTab === 'dashboard' ? 'bg-[#065f46] text-[#fef3c7] font-semibold' : 'hover:bg-[#065f46]'}`}>Dashboard</button>
+                <button onClick={navigateToNewAllocation} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm lg:text-base transition-colors ${currentTab === 'allocation' ? 'bg-[#065f46] text-[#fef3c7] font-semibold' : 'hover:bg-[#065f46]'}`}>New Allocation</button>
+                <button onClick={() => setCurrentTab('investors')} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm lg:text-base transition-colors ${currentTab === 'investors' ? 'bg-[#065f46] text-[#fef3c7] font-semibold' : 'hover:bg-[#065f46]'}`}>Investors</button>
+                <button onClick={() => setCurrentTab('sales-report')} className={`whitespace-nowrap px-3 py-2 rounded-md text-sm lg:text-base transition-colors ${currentTab === 'sales-report' ? 'bg-[#065f46] text-[#fef3c7] font-semibold' : 'hover:bg-[#065f46]'}`}>Sales History</button>
+              </div>
+
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={promptInstall}
+                  disabled={isInstalling}
+                  className="inline-flex items-center gap-1.5 bg-[#fef3c7] hover:bg-white text-[#064e3b] text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg shadow-sm transition-colors shrink-0 disabled:opacity-60"
+                >
+                  <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <span>{isInstalling ? 'Installing...' : 'Install App'}</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+      <main className="flex-1 w-full max-w-7xl mx-auto py-4 sm:py-6 sm:px-6 lg:px-8 pb-24 md:pb-8">
         {currentTab === 'dashboard' && (
             <Dashboard 
                 transactions={transactions} 
@@ -304,7 +309,59 @@ function App() {
             <Investors investors={investors} onAddInvestor={handleAddInvestor} 
                 onUpdate={handleUpdateInvestor} onDelete={handleDeleteInvestor} onLedgerAction={handleLedgerTransaction} />
         )}
+        {currentTab === 'sales-report' && (
+            <SalesReport transactions={transactions} investors={investors} />
+        )}
       </main>
+
+      {/* Mobile Bottom App Navigation */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="grid grid-cols-4 h-16">
+          <button
+            type="button"
+            onClick={() => setCurrentTab('dashboard')}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${currentTab === 'dashboard' ? 'text-[#064e3b]' : 'text-gray-500 hover:text-gray-800'}`}
+          >
+            <LayoutDashboard className={`w-5 h-5 ${currentTab === 'dashboard' ? 'stroke-[2.5]' : ''}`} />
+            <span>Dashboard</span>
+          </button>
+          <button
+            type="button"
+            onClick={navigateToNewAllocation}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${currentTab === 'allocation' ? 'text-[#064e3b]' : 'text-gray-500 hover:text-gray-800'}`}
+          >
+            <PlusCircle className={`w-5 h-5 ${currentTab === 'allocation' ? 'stroke-[2.5]' : ''}`} />
+            <span>Allocate</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentTab('investors')}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${currentTab === 'investors' ? 'text-[#064e3b]' : 'text-gray-500 hover:text-gray-800'}`}
+          >
+            <Users className={`w-5 h-5 ${currentTab === 'investors' ? 'stroke-[2.5]' : ''}`} />
+            <span>Investors</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentTab('sales-report')}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${currentTab === 'sales-report' ? 'text-[#064e3b]' : 'text-gray-500 hover:text-gray-800'}`}
+          >
+            <FileText className={`w-5 h-5 ${currentTab === 'sales-report' ? 'stroke-[2.5]' : ''}`} />
+            <span>History</span>
+          </button>
+        </div>
+      </nav>
+
+      <PWAPrompts
+        canInstall={canInstall}
+        isInstalling={isInstalling}
+        onInstall={promptInstall}
+        onDismissInstall={dismissInstall}
+      />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 /**
- * Core Financial Engine for Bahara International Group
+ * Core Financial Engine for Investment Management System
  * ALL calculations are done in integers (cents) to guarantee ZERO floating point mistakes.
  */
 

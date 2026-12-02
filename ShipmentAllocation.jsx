@@ -274,13 +274,13 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 p-2 sm:p-4 md:p-8 font-sans">
-            <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-200 w-full">
+        <div className="bg-gray-50 p-2 sm:p-4 md:p-6 font-sans">
+            <div className="max-w-6xl lg:max-w-7xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-200 w-full">
                 {/* Header - Dark Green & Gold Luxury Theme */}
                 <div className="bg-[#064e3b] px-4 sm:px-8 py-4 sm:py-6 border-b-4 border-[#d97706] flex items-center gap-4 sm:gap-6">
                     <div>
                         <h1 className="text-2xl sm:text-3xl font-bold text-[#fef3c7] tracking-wide">
-                            Bahara International Group
+                            Investment Management System
                         </h1>
                         <p className="text-[#d1fae5] mt-1 sm:mt-2 text-sm sm:text-base">{editTransaction ? 'Edit/Duplicate Allocation' : 'New Shipment & Share Allocation'}</p>
                     </div>
@@ -409,7 +409,7 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
                                 <select className="border border-gray-300 p-2.5 rounded-lg w-full bg-white focus:ring-2 focus:ring-[#d97706] focus:border-[#d97706] transition-all outline-none text-sm font-medium text-gray-800" value={selectedInvestor} onChange={e => setSelectedInvestor(e.target.value)}>
                                     <option value="">-- Choose an Investor --</option>
                                     {activeInvestors?.map(inv => (
-                                        <option key={inv.id} value={inv.id}>{inv.name} (Bal: ₹{inv.activeBalance})</option>
+                                        <option key={inv.id} value={inv.id}>{inv.name} (Inv: ₹{inv.activeBalance})</option>
                                     ))}
                                 </select>
                             </div>
@@ -470,15 +470,15 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
                                             </div>
 
                                             {/* Card Body */}
-                                            <div className="p-6 grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8 items-start">
+                                            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
                                                 
                                                 {/* SECTION 1: Investor Info */}
-                                                <div className="flex flex-col space-y-5 h-full">
+                                                <div className="flex flex-col space-y-5 h-full min-w-0">
                                                     <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-wider border-b border-gray-100 pb-2">1. Investment Info</h4>
                                                     <div className="flex flex-row lg:flex-col justify-between lg:justify-start gap-5">
-                                                        <div>
+                                                        <div className="min-w-0">
                                                             <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">Amount Used</p>
-                                                            <p className="font-black text-gray-800 text-2xl whitespace-nowrap">₹{formatIndianCurrency(a.amountUsed)}</p>
+                                                            <p className="font-black text-gray-800 text-2xl lg:text-xl xl:text-2xl whitespace-nowrap lg:whitespace-normal tabular-nums break-words">₹{formatIndianCurrency(a.amountUsed)}</p>
                                                         </div>
                                                         <div>
                                                             <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1 lg:mt-2">Contribution</p>
@@ -488,14 +488,14 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
                                                 </div>
 
                                                 {/* SECTION 2: Controls */}
-                                                <div className="flex flex-col space-y-5 h-full">
+                                                <div className="flex flex-col space-y-5 h-full min-w-0">
                                                     <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-wider border-b border-gray-100 pb-2">2. Distribution Controls</h4>
                                                     <div className="space-y-4">
                                                         <div>
                                                             <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1.5">Profit Percentage</p>
-                                                            <div className="flex gap-2 items-center">
+                                                            <div className="flex gap-2 items-center min-w-0">
                                                                 <select 
-                                                                    className="border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-[#d97706] bg-white text-sm outline-none shadow-sm flex-1 font-medium text-gray-800"
+                                                                    className="border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-[#d97706] bg-white text-sm outline-none shadow-sm flex-1 min-w-0 font-medium text-gray-800"
                                                                     value={a.isCustomPercentage ? 'Custom' : a.profitPercentage}
                                                                     onChange={(e) => {
                                                                         const val = e.target.value;
@@ -576,24 +576,27 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
                                                 </div>
 
                                                 {/* SECTION 3: Financial Summary */}
-                                                <div className="flex flex-col space-y-5 lg:col-span-2 xl:col-span-1 h-full">
+                                                <div className="flex flex-col space-y-5 lg:col-span-2 h-full min-w-0">
                                                     <h4 className="text-[11px] font-black text-gray-400 uppercase tracking-wider border-b border-gray-100 pb-2">3. Financial Summary</h4>
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                                        <div className="bg-green-50 border border-green-100 rounded-xl p-4 shadow-sm flex flex-col justify-center">
+                                                        <div className="bg-green-50 border border-green-100 lg:border-green-200/80 rounded-xl p-4 shadow-sm flex flex-col justify-between min-w-0">
                                                             <span className="text-[10px] text-green-800 font-bold uppercase tracking-wider mb-1">Current Profit</span>
-                                                            <span className="font-black text-green-700 text-xl whitespace-nowrap">₹{formatIndianCurrency(toCurrency(profitCents))}</span>
+                                                            <span className="font-black text-green-700 text-xl lg:text-lg xl:text-xl whitespace-nowrap lg:whitespace-normal tabular-nums break-words">₹{formatIndianCurrency(toCurrency(profitCents))}</span>
                                                         </div>
-                                                        <div className="bg-orange-50 border border-orange-100 rounded-xl p-4 shadow-sm flex flex-col justify-center">
-                                                            <span className="text-[10px] text-orange-800 font-bold uppercase tracking-wider mb-1">Prev. Pending</span>
-                                                            <span className="font-black text-orange-700 text-xl whitespace-nowrap">₹{formatIndianCurrency(toCurrency(previousPendingCents))}</span>
+                                                        <div className="bg-orange-50 border border-orange-100 lg:bg-red-50/90 lg:border-red-200/80 rounded-xl p-4 shadow-sm flex flex-col justify-between min-w-0">
+                                                            <span className="text-[10px] text-orange-800 lg:text-red-800 font-bold uppercase tracking-wider mb-1">
+                                                                <span className="lg:hidden">Prev. Pending</span>
+                                                                <span className="hidden lg:inline">Previous Pending</span>
+                                                            </span>
+                                                            <span className="font-black text-orange-700 lg:text-red-700 text-xl lg:text-lg xl:text-xl whitespace-nowrap lg:whitespace-normal tabular-nums break-words">₹{formatIndianCurrency(toCurrency(previousPendingCents))}</span>
                                                         </div>
-                                                        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 shadow-sm flex flex-col justify-center sm:col-span-2">
-                                                            <span className="text-[11px] text-blue-800 font-black uppercase tracking-wider mb-1">Total Payable</span>
-                                                            <span className="font-black text-blue-800 text-2xl whitespace-nowrap drop-shadow-sm">₹{formatIndianCurrency(toCurrency(totalPayableCents))}</span>
+                                                        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 shadow-sm flex flex-col justify-center sm:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4 min-w-0">
+                                                            <span className="text-[11px] text-blue-800 font-black uppercase tracking-wider mb-1 lg:mb-0">Total Payable</span>
+                                                            <span className="font-black text-blue-800 text-2xl lg:text-xl xl:text-2xl whitespace-nowrap lg:whitespace-normal tabular-nums break-words drop-shadow-sm">₹{formatIndianCurrency(toCurrency(totalPayableCents))}</span>
                                                         </div>
-                                                        <div className={`border rounded-xl p-4 shadow-sm flex flex-col justify-center sm:col-span-2 ${pendingCents < 0 ? 'bg-red-50 border-red-200' : 'bg-gray-50 border-gray-200'}`}>
-                                                            <span className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${pendingCents < 0 ? 'text-red-800' : 'text-gray-600'}`}>New Pending</span>
-                                                            <span className={`font-black text-xl whitespace-nowrap ${pendingCents < 0 ? 'text-red-600' : 'text-gray-800'}`}>₹{formatIndianCurrency(toCurrency(pendingCents))}</span>
+                                                        <div className={`border rounded-xl p-4 shadow-sm flex flex-col justify-center sm:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4 min-w-0 ${pendingCents < 0 ? 'bg-red-50 border-red-200' : 'bg-gray-50 border-gray-200'}`}>
+                                                            <span className={`text-[10px] font-bold uppercase tracking-wider mb-1 lg:mb-0 ${pendingCents < 0 ? 'text-red-800' : 'text-gray-600'}`}>New Pending</span>
+                                                            <span className={`font-black text-xl lg:text-lg xl:text-xl whitespace-nowrap lg:whitespace-normal tabular-nums break-words ${pendingCents < 0 ? 'text-red-600' : 'text-gray-800'}`}>₹{formatIndianCurrency(toCurrency(pendingCents))}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -612,7 +615,7 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
                                 {/* Capital Validation Card */}
                                 <div className={`rounded-xl p-4 border-l-4 shadow-sm flex flex-col justify-center ${isAllocationValid ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`}>
                                     <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-gray-500">Capital Matching</p>
-                                    <div className="flex justify-between items-end">
+                                    <div className="flex justify-between items-end flex-wrap gap-2">
                                         <div>
                                             <p className={`text-xl font-black ${isAllocationValid ? 'text-green-700' : 'text-red-700'}`}>
                                                 ₹{formatIndianCurrency((parseFloat(totalAllocatedAmount || 0) + parseFloat(shipmentDetails.companyMoneyUsed || 0)).toString())}
@@ -631,7 +634,7 @@ const ShipmentAllocation = ({ activeInvestors, onSaveTransaction, editTransactio
                                 {/* Profit Distribution Card */}
                                 <div className={`rounded-xl p-4 border-l-4 shadow-sm flex flex-col justify-center ${isProfitValid ? 'bg-blue-50 border-blue-500' : 'bg-red-50 border-red-500'}`}>
                                     <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-gray-500">Profit Distribution</p>
-                                    <div className="flex justify-between items-end">
+                                    <div className="flex justify-between items-end flex-wrap gap-2">
                                         <div>
                                             <p className={`text-xl font-black ${isProfitValid ? 'text-blue-700' : 'text-red-700'}`}>
                                                 ₹{formatIndianCurrency(toCurrency(totalInvestorProfitCents))}

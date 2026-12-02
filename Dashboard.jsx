@@ -17,22 +17,22 @@ const Dashboard = ({ transactions, investors, onDelete, onEdit, onDuplicate, onN
     const recentSalesCount = transactions.filter(t => new Date(t.timestamp) >= thirtyDaysAgo).length;
 
     return (
-        <div className="space-y-8 px-4 sm:px-0 pb-12 font-sans">
+        <div className="space-y-6 sm:space-y-8 px-4 sm:px-0 pb-8 font-sans">
             {/* Header & Quick Actions */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#0f766e] p-8 rounded-3xl shadow-[0_10px_30px_-10px_rgba(6,78,59,0.5)] text-white relative overflow-hidden">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6 bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#0f766e] p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-[0_10px_30px_-10px_rgba(6,78,59,0.5)] text-white relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-20 -mt-20 blur-3xl pointer-events-none"></div>
                 <div className="relative z-10 flex items-center gap-5">
                     <div>
-                        <h1 className="text-3xl font-black text-[#fef3c7] tracking-tight">Executive Dashboard</h1>
-                        <p className="text-sm text-[#d1fae5] mt-1.5 opacity-90 font-medium">Bahara International Group Financial Overview</p>
+                        <h1 className="text-2xl sm:text-3xl font-black text-[#fef3c7] tracking-tight">Executive Dashboard</h1>
+                        <p className="text-xs sm:text-sm text-[#d1fae5] mt-1.5 opacity-90 font-medium">Executive Portfolio &amp; Financial Overview</p>
                     </div>
                 </div>
                 <div className="flex flex-wrap gap-3 relative z-10 w-full md:w-auto">
-                    <button onClick={() => onNavigate && onNavigate('investors')} className="flex-1 md:flex-none bg-[#fef3c7] text-[#064e3b] hover:bg-white font-bold py-2.5 px-5 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-2 border border-transparent hover:border-[#fef3c7]">
+                    <button onClick={() => onNavigate && onNavigate('investors')} className="flex-1 md:flex-none bg-[#fef3c7] text-[#064e3b] hover:bg-white font-bold py-2.5 px-4 sm:px-5 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-2 border border-transparent hover:border-[#fef3c7] min-h-[42px]">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                         Add Investor
                     </button>
-                    <button onClick={() => onNavigate && onNavigate('allocation')} className="flex-1 md:flex-none bg-[#064e3b] border border-[#fef3c7]/30 hover:bg-[#047857] text-[#fef3c7] font-bold py-2.5 px-5 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-2">
+                    <button onClick={() => onNavigate && onNavigate('allocation')} className="flex-1 md:flex-none bg-[#064e3b] border border-[#fef3c7]/30 hover:bg-[#047857] text-[#fef3c7] font-bold py-2.5 px-4 sm:px-5 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-2 min-h-[42px]">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         New Sale
                     </button>
@@ -40,70 +40,70 @@ const Dashboard = ({ transactions, investors, onDelete, onEdit, onDuplicate, onN
             </div>
             
             {/* Primary Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {/* Card 1: Investment Capital */}
-                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-6 border border-gray-100 flex items-center gap-5 group">
-                    <div className="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-4 sm:p-6 border border-gray-100 flex items-center gap-4 sm:gap-5 group min-w-0">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-green-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="text-[11px] font-black text-gray-400 uppercase tracking-wider">Total Investment Capital</p>
-                        <p className="text-2xl sm:text-3xl font-black text-gray-900 mt-1">₹{totalInvestmentCapital.toLocaleString('en-IN')}</p>
+                        <p className="text-xl sm:text-3xl font-black text-gray-900 mt-1 break-words">₹{totalInvestmentCapital.toLocaleString('en-IN')}</p>
                     </div>
                 </div>
 
                 {/* Card 2: Profit Distributed */}
-                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-6 border border-gray-100 flex items-center gap-5 group">
-                    <div className="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-4 sm:p-6 border border-gray-100 flex items-center gap-4 sm:gap-5 group min-w-0">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="text-[11px] font-black text-gray-400 uppercase tracking-wider">Profit Distributed</p>
-                        <p className="text-2xl sm:text-3xl font-black text-gray-900 mt-1">₹{totalProfitDistributed.toLocaleString('en-IN')}</p>
+                        <p className="text-xl sm:text-3xl font-black text-gray-900 mt-1 break-words">₹{totalProfitDistributed.toLocaleString('en-IN')}</p>
                     </div>
-                </div>
+                </div> 
 
                 {/* Card 3: Total Sales */}
-                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-6 border border-gray-100 flex items-center gap-5 group">
-                    <div className="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-4 sm:p-6 border border-gray-100 flex items-center gap-4 sm:gap-5 group min-w-0">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-purple-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="text-[11px] font-black text-gray-400 uppercase tracking-wider">Total Sales</p>
-                        <p className="text-2xl sm:text-3xl font-black text-gray-900 mt-1">{totalSales}</p>
+                        <p className="text-xl sm:text-3xl font-black text-gray-900 mt-1 break-words">{totalSales}</p>
                     </div>
                 </div>
 
                 {/* Card 4: Company Net Profit */}
-                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-6 border border-gray-100 flex items-center gap-5 group">
-                    <div className="w-16 h-16 rounded-2xl bg-[#fef3c7] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <svg className="w-8 h-8 text-[#d97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-4 sm:p-6 border border-gray-100 flex items-center gap-4 sm:gap-5 group min-w-0">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#fef3c7] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#d97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="text-[11px] font-black text-gray-400 uppercase tracking-wider">Company Net Profit</p>
-                        <p className="text-2xl sm:text-3xl font-black text-[#d97706] mt-1">₹{companyNetProfit.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
+                        <p className="text-xl sm:text-3xl font-black text-[#d97706] mt-1 break-words">₹{companyNetProfit.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
                     </div>
                 </div>
 
                 {/* Card 5: Business Turnover */}
-                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-6 border border-gray-100 flex items-center gap-5 group">
-                    <div className="w-16 h-16 rounded-2xl bg-teal-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <svg className="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-4 sm:p-6 border border-gray-100 flex items-center gap-4 sm:gap-5 group min-w-0">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-teal-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="text-[11px] font-black text-gray-400 uppercase tracking-wider">Business Turnover</p>
-                        <p className="text-2xl sm:text-3xl font-black text-gray-900 mt-1">₹{businessTurnover.toLocaleString('en-IN')}</p>
+                        <p className="text-xl sm:text-3xl font-black text-gray-900 mt-1 break-words">₹{businessTurnover.toLocaleString('en-IN')}</p>
                     </div>
                 </div>
 
                 {/* Card 6: Pending Profit */}
-                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-6 border border-gray-100 flex items-center gap-5 group">
-                    <div className="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <svg className="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div className="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 p-4 sm:p-6 border border-gray-100 flex items-center gap-4 sm:gap-5 group min-w-0">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-orange-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                         <p className="text-[11px] font-black text-gray-400 uppercase tracking-wider">Pending Profit</p>
-                        <p className="text-2xl sm:text-3xl font-black text-orange-600 mt-1">₹{pendingProfitLiability.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
+                        <p className="text-xl sm:text-3xl font-black text-orange-600 mt-1 break-words">₹{pendingProfitLiability.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
                     </div>
                 </div>
             </div>
@@ -237,10 +237,10 @@ const Dashboard = ({ transactions, investors, onDelete, onEdit, onDuplicate, onN
                                                 <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Net Profit</span>
                                                 <span className="text-sm font-black text-[#064e3b] bg-[#d1fae5] px-3 py-1.5 rounded-lg shadow-sm border border-[#a7f3d0]">₹{parseFloat(t.netProfit || 0).toLocaleString('en-IN', {minimumFractionDigits: 2})}</span>
                                             </div>
-                                            <div className="flex gap-2 w-full justify-start lg:justify-end mt-1">
-                                                <button onClick={() => onEdit(t)} className="text-[11px] font-bold text-blue-600 hover:text-white bg-blue-50 hover:bg-blue-600 px-4 py-2 rounded-lg transition-colors border border-blue-100 hover:border-blue-600 shadow-sm">Edit</button>
-                                                <button onClick={() => onDuplicate(t)} className="text-[11px] font-bold text-purple-600 hover:text-white bg-purple-50 hover:bg-purple-600 px-4 py-2 rounded-lg transition-colors border border-purple-100 hover:border-purple-600 shadow-sm">Duplicate</button>
-                                                <button onClick={() => onDelete(t.id)} className="text-[11px] font-bold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-4 py-2 rounded-lg transition-colors border border-red-100 hover:border-red-600 shadow-sm">Delete</button>
+                                            <div className="flex flex-wrap gap-2 w-full justify-start lg:justify-end mt-1">
+                                                <button onClick={() => onEdit(t)} className="flex-1 sm:flex-none min-h-[36px] text-xs font-bold text-blue-600 hover:text-white bg-blue-50 hover:bg-blue-600 px-4 py-2 rounded-lg transition-colors border border-blue-100 hover:border-blue-600 shadow-sm">Edit</button>
+                                                <button onClick={() => onDuplicate(t)} className="flex-1 sm:flex-none min-h-[36px] text-xs font-bold text-purple-600 hover:text-white bg-purple-50 hover:bg-purple-600 px-4 py-2 rounded-lg transition-colors border border-purple-100 hover:border-purple-600 shadow-sm">Duplicate</button>
+                                                <button onClick={() => onDelete(t.id)} className="flex-1 sm:flex-none min-h-[36px] text-xs font-bold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-4 py-2 rounded-lg transition-colors border border-red-100 hover:border-red-600 shadow-sm">Delete</button>
                                             </div>
                                         </div>
                                     </div>
